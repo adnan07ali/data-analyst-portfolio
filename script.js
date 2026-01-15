@@ -19,23 +19,31 @@ document.addEventListener('DOMContentLoaded', () => {
     initMouseEffects();
 });
 
-// Generate Particles
+// Generate Particles - Mobile Optimized
 function initParticles() {
     const particlesContainer = document.getElementById('particles');
-    const particleCount = 50;
+    const isMobile = window.innerWidth <= 768;
+    const particleCount = isMobile ? 15 : 50; // Reduce particles on mobile
     
     for (let i = 0; i < particleCount; i++) {
         const particle = document.createElement('div');
         particle.className = 'particle';
         particle.style.left = Math.random() * 100 + '%';
         particle.style.animationDelay = Math.random() * 20 + 's';
-        particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+        particle.style.animationDuration = isMobile ? (25 + Math.random() * 10) + 's' : (15 + Math.random() * 10) + 's';
         particlesContainer.appendChild(particle);
     }
 }
 
-// Mouse Effects
+// Mouse Effects - Mobile Optimized
 function initMouseEffects() {
+    const isMobile = window.innerWidth <= 768;
+    
+    if (isMobile) {
+        // Disable heavy mouse effects on mobile
+        return;
+    }
+    
     document.addEventListener('mousemove', (e) => {
         const { clientX, clientY } = e;
         const { innerWidth, innerHeight } = window;
